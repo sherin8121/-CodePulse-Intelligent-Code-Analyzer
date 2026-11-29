@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodePulse — Intelligent Code Error Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="pulse">●</span> CodePulse</div><span class="tag">INTELLIGENT CODE ANALYZER</span></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">WRITE · ANALYZE · IMPROVE</p>
+    <h1>Find bugs before<br><span>they find you.</span></h1>
+    <p class="sub">Paste your code, run an analysis, and get clear suggestions to improve it.</p>
+  </section>
+  <section class="workspace">
+    <div class="editor-head">
+      <div><strong>Code editor</strong><small>Paste or type your code below</small></div>
+      <select id="language" aria-label="Programming language">
+        <option value="python">Python</option><option value="javascript">JavaScript</option>
+        <option value="java">Java</option><option value="c">C</option>
+      </select>
+    </div>
+    <textarea id="code" spellcheck="false" placeholder="def greet(name):&#10;    print('Hello, ' + name)&#10;&#10;greet('World')"></textarea>
+    <div class="actions"><button id="sample" class="secondary">Load sample</button><button id="analyze">Analyze code <span>→</span></button></div>
+  </section>
+  <section id="results" class="results hidden">
+    <div class="result-top"><div><p class="eyebrow">ANALYSIS REPORT</p><h2>Your code health</h2></div><div class="score"><strong id="score">—</strong><span>/ 100</span></div></div>
+    <div class="stats">
+      <div><strong id="errors">0</strong><span>Errors</span></div>
+      <div><strong id="warnings">0</strong><span>Warnings</span></div>
+      <div><strong id="suggestions">0</strong><span>Suggestions</span></div>
+    </div>
+    <div id="issue-list" class="issue-list"></div>
+  </section>
+  <p id="status" role="status"></p>
+  <footer>CodePulse · Student project prototype · Analysis is advisory, not a guarantee of bug-free code.</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
